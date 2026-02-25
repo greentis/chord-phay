@@ -1,9 +1,10 @@
 # React + TypeScript + Vite
 
-Run by npx vite in the root folder
+***Run by npx vite in the root folder***
 
 This web server provides a simple interfaces to play piano chords
-chord modifier supported:
+
+Chord modifier supported:
 - major
 - minor
 - diminish

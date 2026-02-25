@@ -78,7 +78,7 @@ export default function App() {
       {/* Piano keyboard */}
       <PianoKeyboard
         activeNotes={activeNotes}
-        pedalOn={pedalOn}
+        pedalOn={pedalOn} setPedalOn={setPedalOn}
         onNotePress={handleNotePress}
         onNoteRelease={handleNoteRelease}
       />

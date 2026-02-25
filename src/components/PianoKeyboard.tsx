@@ -43,6 +43,7 @@ const PianoKey: React.FC<PianoKeyProps> = ({ note, isBlack, isHighlighted, onNot
 interface PianoKeyboardProps {
   activeNotes: Set<string>;
   pedalOn: boolean;
+  setPedalOn: (on: boolean) => void;
   onNotePress?: (note: string) => void;
   onNoteRelease?: (note: string) => void;
   width?: number | string;
@@ -50,7 +51,7 @@ interface PianoKeyboardProps {
 
 const PianoKeyboard: React.FC<PianoKeyboardProps> = ({
   activeNotes,
-  pedalOn,
+  pedalOn, setPedalOn,
   onNotePress,
   onNoteRelease,
   width = '100%'
@@ -110,7 +111,11 @@ const PianoKeyboard: React.FC<PianoKeyboardProps> = ({
         ))}
       </div>
 
-      <Box className="pedal-indicator" sx={{ backgroundColor: pedalOn ? theme.palette.grey[700]: theme.palette.grey[800] }}>
+      <Box 
+        className="pedal-indicator"
+        sx={{ backgroundColor: pedalOn ? theme.palette.grey[700]: theme.palette.grey[800] }}
+        onClick={() => setPedalOn(!pedalOn)}
+      >
         <Typography variant="subtitle1" align="center" sx={{opacity: pedalOn ? 1 : 0.5}}>
           {pedalOn ? 'Pedal On' : 'Pedal Off'}
         </Typography>
